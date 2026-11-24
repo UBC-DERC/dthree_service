@@ -7,7 +7,7 @@
     - $ref: columns/supplierid.yaml
     - name: testdate
       type: date
-      comment: The date when the milk test was conducted.
+      comment: The date the milk test was conducted.
     - $ref: columns/datecreated.yaml
     - $ref: columns/datemodified.yaml
   constraints:

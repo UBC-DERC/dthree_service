@@ -1,0 +1,12 @@
+- name: individualidentifiers
+  comment: Linking individuals to external identifiers, such as websites, or ORCIDs.
+  type: BASE TABLE
+  columns:
+    - $ref: columns/individualid.yaml
+    - name: identifier
+      type: text
+      comment: Text used as a valid identifier format (for example, DOIs or others).
+    - $ref: columns/externaldatabaseid.yaml
+    - $ref: columns/datecreated.yaml
+    - $ref: columns/datemodified.yaml
+    

@@ -1,0 +1,6 @@
+- name: uniquecowid
+  type: uuid
+  comment: >- 
+    This is the unique internal identifier given to a cow within this database.
+    This is the ID that should be used for all table cross-referencing since it remains
+    globally unique and is not re-used in the context of the project.

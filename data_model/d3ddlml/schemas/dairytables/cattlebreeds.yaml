@@ -1,0 +1,25 @@
+- name: cattlebreeds
+  type: BASE TABLE
+  comment: >-
+    This table contains information about the different breeds of cattle.
+  x-reference:
+    ontology: DCPO
+    term: DCPO:CattleBreed
+    url: https://agroportal.eu/ontologies/DCPO/CattleBreed
+    relation: broadMatch
+  columns:
+    - $ref: columns/breedid.yaml
+    - name: breed_name
+      type: text
+      comment: The name of the cattle breed.
+    - name: externalid 
+      type: text
+      comment: >-
+        A unique external identifier for the cattle breed. This identifier is used to uniquely identify each breed in the database.
+      x-reference:
+      - ontology: LBO
+        term: LBO:0000001
+        relation: exactMatch
+        url: http://purl.obolibrary.org/obo/LBO_0000001
+        note: The purl link goes to a 404 page.
+    - $ref: columns/externaldatabaseid.yaml

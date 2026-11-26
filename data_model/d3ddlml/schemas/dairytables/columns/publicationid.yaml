@@ -1,0 +1,9 @@
+- name: publicationid
+  comment: >-
+    A unique internal identifer for a publication in the database.
+  type: uuid
+  x-reference:
+  - ontology: schema.org
+    term: schema:identifier
+    relation: broadMatch
+    url: https://schema.org/identifier

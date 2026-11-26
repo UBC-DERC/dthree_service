@@ -9,11 +9,11 @@
 # as proof of concept for the ddaml specification. So the Dockerfile
 # supports two build targets:
 #
-#   release (default): install a pinned data-model version from the Github repo.
-#   local:             install from a local data_model checkout, to test
+#   release (default): install a pinned ddlml version from TestPyPi.
+#   local:             install from a local ddlml checkout, to test
 #                      unreleased changes. From the repository root:
 #                      docker build --target local \
-#                        --build-context data_model_src=../data_model \
+#                        --build-context ddlml_src=../ddlml \
 #                        -t dthree-data-model data_model
 #
 # Run from the repository root (see README):
@@ -25,20 +25,22 @@ FROM python:${PYTHON_VERSION}-slim AS base
 COPY --from=ghcr.io/astral-sh/uv:0.11.20 /uv /bin/uv
 ENV UV_SYSTEM_PYTHON=1 UV_NO_CACHE=1
 WORKDIR /work
-ENTRYPOINT ["data-model"]
+ENTRYPOINT ["ddlml"]
 CMD ["--help"]
 
 # Local build target:
 FROM base AS local
-COPY --from=data_model_src . /src
+COPY --from=ddlml_src . /src
 RUN uv pip install /src
 
 # Release build target:
 FROM base AS release
 # Until data-model is on PyPI, install from a git tag. After the beta:
 #   --build-arg DATA_MODEL_SPEC="data-model==2026.11.0b1"
-ARG DATA_MODEL_SPEC="ddlml @ git+https://github.com/UBC-DERC/ddlml@2026-11-alpha"
+ARG DATA_MODEL_SPEC="ddlml==2026.12.0b1.dev4"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git \
  && rm -rf /var/lib/apt/lists/*
-RUN uv pip install "${DATA_MODEL_SPEC}"
+RUN uv pip install "${DATA_MODEL_SPEC}" \
+ --index https://test.pypi.org/simple/ \
+ --index-strategy unsafe-best-match

@@ -10,10 +10,10 @@ Description:
 
 ## Columns
 
-|      name     | type|                               comment                              |
-|---------------|-----|--------------------------------------------------------------------|
-|  *datasetid*  |uuid7|References the uuid for the dataset metadata stored in the database.|
-|*publicationid*|uuid7|                A pointer to the publications table.                |
+|      name     |type|                                                                                                                                                         comment                                                                                                                                                        |
+|---------------|----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|  *datasetid*  |uuid|A unique internal indentifier for the dataset. This dataset id is used to link to records and objects internally within the database. We use a uuid data type for these records so that the identifier can be located across all data tables (as opposed to an integer, which may be duplicated across multiple tables).|
+|*publicationid*|uuid|                                                                                                                             A unique internal identifer for a publication in the database.                                                                                                                             |
 
 ## Constraints
 

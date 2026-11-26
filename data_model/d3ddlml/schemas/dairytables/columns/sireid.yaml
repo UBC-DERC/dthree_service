@@ -1,0 +1,4 @@
+- name: sireid
+  type: uuid
+  comment: >-
+    A unique identifier for a particular sire.

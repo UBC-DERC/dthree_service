@@ -35,7 +35,7 @@
       comment: >-
         In the case a record is replaced with an alternative record (for example an individual changes 
         their name, but the "old" name remains in the publication list).
-      type: UUID7
+      type: uuid
       x-reference:
       - ontology: PAV
         term: PAV:hasCurrentVersion

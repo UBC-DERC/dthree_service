@@ -1,0 +1,36 @@
+- name: instrumentconnections
+  comment: How is an instrument connected to the web or other devices?
+  type: BASE TABLE
+  columns:
+  - $ref: columns/instrumentinstanceid.yaml
+  - name: connectiontype
+    type: varchar
+    comment: How is the device connected? This ought to be an enum, with wireless, wired, etc.
+  - name: connectedtoinstanceid
+    type: uuid
+    comment: The instruments may be connected to another device (for instance, calftop), a router or a video system.
+  - name: connectionprotocol
+    type: varchar
+    comment: Presumably this would eventually be an enum as well, with things like http, rest, and mqtt.
+  constraints:
+  - name: instrumentconnectioninstance_fk
+    type: FOREIGN KEY
+    comment: Linking the connection to the actual instrument instance.
+    columns:
+    - instrumentinstanceid
+    references:
+      table: instrumentinstances
+      columns:
+      - instrumentinstanceid
+      on_update: CASCADE
+      on_delete: CASCADE
+  - name: connectsto_reference
+    type: FOREIGN KEY
+    columns:
+    - connectedtoinstanceid
+    references:
+      table: instrumentinstances
+      columns:
+      - instrumentinstanceid
+      on_update: CASCADE
+      on_delete: CASCADE

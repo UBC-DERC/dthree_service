@@ -26,7 +26,7 @@
         where Y is the last number of the year (6 for 2026) and NNN is the birth order of
         the cow in a given year.
     - name: sex
-      type: nchar(1)
+      type: char(1)
       comment: >-
         We record both male and female births in this database. Values are an enum
         (male/female) that should correspond to PATO.
@@ -53,7 +53,7 @@
         url: http://www.ebi.ac.uk/efo/EFO_0004344
         relation: exactMatch
     - name: damid
-      type: text
+      type: uuid
       comment: >-
         The cadid identifier for the dam. Should generally be constrained to be a valid identifer.
     - $ref: columns/sireid.yaml

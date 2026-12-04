@@ -1,8 +1,6 @@
 <!-- badges: start -->
 [![lifecycle](https://img.shields.io/badge/lifecycle-lifecycle_planning-crimson.svg)]()
 
-
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <!-- badges: end -->
@@ -75,7 +73,7 @@ From the repository root:
 ```bash
 docker build -t dthree-data-model data_model
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" dthree-data-model \
-  data_model/d3ddaml/dairymodel.yaml --docs docs --output data_model/output.yaml
+  data_model/d3ddlml/dairymodel.yaml --docs docs --output data_model/output.yaml
 ```
 
 If the model is invalid, the container prints every problem and exits with a non-zero

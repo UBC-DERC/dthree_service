@@ -22,6 +22,7 @@ Description:
 * [individualidentifiers](tables/individualidentifiers.md)
 * [individuals](tables/individuals.md)
 * [institutions](tables/institutions.md)
+* [instrumentconnections](tables/instrumentconnections.md)
 * [instrumentinstances](tables/instrumentinstances.md)
 * [instrumentowners](tables/instrumentowners.md)
 * [instruments](tables/instruments.md)

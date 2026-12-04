@@ -42,4 +42,6 @@ This table has no index
 
 **Referenced By**
 
+* [instrumentconnections](instrumentconnections.md) (`instrumentinstanceid`) → `instrumentinstanceid`
+* [instrumentconnections](instrumentconnections.md) (`connectedtoinstanceid`) → `instrumentinstanceid`
 * [milktests](milktests.md) (`instrumentinstanceid`) → `instrumentinstanceid`

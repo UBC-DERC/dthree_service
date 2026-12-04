@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
-# Builds the DDAML model in d3ddaml/ with the data-model package
+# Builds the DDlML model in d3ddlml/ with the data-model package
 # at https://github.com/UBC-DERC/ddlml.
 #
-# Building the model validates the ddaml/yaml and writes the
+# Building the model validates the ddlml/yaml and writes the
 # resolved model (output.yaml) along with Markdown documentation.
 #
 # This project is used both to support our own research, but also
-# as proof of concept for the ddaml specification. So the Dockerfile
+# as proof of concept for the ddlml specification. So the Dockerfile
 # supports two build targets:
 #
 #   release (default): install a pinned ddlml version from TestPyPi.
@@ -18,7 +18,7 @@
 #
 # Run from the repository root (see README):
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" dthree-data-model \
-#     data_model/d3ddaml/dairymodel.yaml --docs docs --output data_model/output.yaml
+#     data_model/d3ddlml/dairymodel.yaml --docs docs --output data_model/output.yaml
 
 ARG PYTHON_VERSION=3.12
 FROM python:${PYTHON_VERSION}-slim AS base

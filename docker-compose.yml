@@ -1,0 +1,75 @@
+services:
+  ddlml:
+    build:
+      context: ./data_model
+      target: local
+      additional_contexts:
+        ddlml_src: ../ddlml
+    volumes:
+      - .:/work
+    command: data_model/d3ddlml/dairymodel.yaml --docs docs --output data_model/output.yaml
+  ddl_build:
+    build:
+      context: ./ddl_builder
+      target: local
+      additional_contexts:
+        ddlbuild_src: ../ddl_builder
+    volumes:
+      - .:/work
+    command: data_model/output.yaml --sql ddl_builder/output.sql
+    depends_on:
+      ddlml:
+        condition: service_completed_successfully
+  postgres:
+    image: postgis/postgis:19-3.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-appuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-apppassword}
+      POSTGRES_DB: ${POSTGRES_DB:-appdb}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./ddl_builder/output.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    depends_on:
+      ddl_build:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-appuser} -d ${POSTGRES_DB:-appdb}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    ports:
+      - "5435:5432"
+  postgrest:
+    image: postgrest/postgrest
+    ports:
+      - "3000:3000"
+    environment:
+      PGRST_DB_URI: postgres://${POSTGRES_USER:-appuser}:${POSTGRES_PASSWORD:-apppassword}@postgres:5432/${POSTGRES_DB:-appdb}
+      PGRST_DB_SCHEMA: dairy
+      PGRST_DB_ANON_ROLE: ${POSTGRES_USER:-appuser} #In production this role should not be the same as the one used for the connection
+      #PGRST_SERVER_PROXY_URI: "http://127.0.0.1:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    container_name: server
+    volumes:
+      - ./postgrest/02_roles.sql:/docker-entrypoint-initdb.d/02_roles.sql:ro
+  swagger:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8081:8080"
+    expose:
+      - "8080"
+    environment:
+      API_URL: http://localhost:3000/
+    depends_on:
+      - postgrest
+
+volumes:
+  postgres_data:

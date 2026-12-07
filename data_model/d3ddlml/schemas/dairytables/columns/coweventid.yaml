@@ -1,0 +1,9 @@
+- name: coweventid
+  type: uuid
+  comment: >-
+    The internal primary key for cow events. This is a unique identifier for each event that occurs for a cow.
+  x-reference:
+  - ontology: schema
+    term: schema:identifier
+    url: https://schema.org/identifier
+    relation: exactMatch

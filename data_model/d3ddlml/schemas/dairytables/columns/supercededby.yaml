@@ -1,0 +1,9 @@
+- name: supercededby
+  type: uuid
+  comment: >-
+    The internal primary key for the row or item that supercedes this row. This unique identifier must be constrained by a record in this table.
+  x-reference:
+  - ontology: schema
+    term: schema:identifier
+    url: https://schema.org/identifier
+    relation: exactMatch

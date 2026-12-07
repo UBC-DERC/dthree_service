@@ -1,0 +1,51 @@
+name: cowlactiations
+comment: >-
+  The primary table for storing records about an individual cow's lactation. We are modeling this table after
+  the [schema:MedicalObservationalStudy](https://schema.org/MedicalObservationalStudy) data model to some degree, for broader compatibility.
+schema: dairy
+type: BASE TABLE
+columns:
+  - $ref: columns/cadid.yaml
+  - name: lactationnumber
+    type: integer
+    comment: >-
+      The order of lactation for any individual cow. This is a sequential number that increments with each new lactation.
+    x-reference:
+    - ontology: DairyComp
+      term: dairycomp:lactations:lact
+      relation: exactMatch
+  - name: freshdate
+    type: date
+    comment: >-
+      The date that the cow freshened (gave birth to a calf) and began lactation.
+    x-reference:
+    - ontology: schema
+      term: schema:startDate
+      url: https://schema.org/startDate
+      relation: exactMatch
+    - ontology: DairyComp
+      term: DairyComp:fresh
+      relation: exactMatch
+  - name: conceptiondate
+    type: date
+    comment: >-
+      The date that the cow was successfully bred and conceived a calf. This is typically 9 months before the next freshening date.
+    x-reference:
+    - ontology: schema
+      term: schema:endDate
+      url: https://schema.org/endDate
+    - ontology: DairyComp
+      term: DairyComp:conception  
+      relation: exactMatch
+  - name: dryoffdate
+    type: date
+    comment: >-
+      The date that the cow was dried off and stopped lactating. This is typically 60 days before the next freshening date.
+    x-reference:
+    - ontology: schema
+      term: schema:endDate
+      url: https://schema.org/endDate
+      relation: exactMatch
+    - ontology: DairyComp
+      term: DairyComp:dry
+      relation: exactMatch

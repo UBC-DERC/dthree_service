@@ -17,3 +17,30 @@
         term: schema:eventType
         url: https://schema.org/eventType
         relation: exactMatch
+      x-reference:
+      - ontology: DairyComp
+        term: DairyComp:event
+        url: https://vas.com/help/en-us/dairycomp/event-definitions
+        relation: exactMatch
+    - name: eventdescription
+      type: text
+      comment: >-
+        A description of the event. This is a free text field that can be used to provide additional context
+        about the event.
+      x-reference:
+      - ontology: schema
+        term: schema:description
+        url: https://schema.org/description
+        relation: exactMatch
+    - name: source
+      type: text
+      comment: >-
+        The source of the event type. This is a free text field that can be used to provide additional context
+        about the event.
+      x-reference:
+      - ontology: schema
+        term: schema:source
+        url: https://schema.org/source
+        relation: exactMatch
+    - $ref: columns/datecreated.yaml
+    - $ref: columns/datemodified.yaml

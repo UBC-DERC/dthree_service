@@ -1,0 +1,22 @@
+name: cowevents
+comment: >-
+  The primary table for storing records about an individual cow's events. We are modeling this table after
+  the [schema:Event](https://schema.org/Event) data model to some degree, for broader compatibility.
+schema: dairy
+type: BASE TABLE
+columns:
+  - $ref: columns/coweventid.yaml
+  - $ref: columns/cadid.yaml
+  - $ref: columns/eventid.yaml
+  - name: eventdate
+    type: date
+    comment: >-
+      The date that the event occurred. This is typically the date that the event was recorded in the system.
+    x-reference:
+    - ontology: schema
+      term: schema:startDate
+      url: https://schema.org/startDate
+      relation: exactMatch
+  - $ref: columns/datecreated.yaml
+  - $ref: columns/datemodified.yaml
+  - $ref: columns/supercededby.yaml

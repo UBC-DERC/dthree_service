@@ -139,6 +139,162 @@ database:
         term: DCPO:CattleBreed
         url: https://agroportal.eu/ontologies/DCPO/CattleBreed
     - columns:
+      - comment: The internal primary key for cow events. This is a unique identifier
+          for each event that occurs for a cow.
+        default: null
+        name: coweventid
+        nullable: true
+        type: uuid
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:identifier
+          url: https://schema.org/identifier
+      - comment: This is the unique identifier given to the cow by the Canadian Government
+          that conforms to ISO 11784.
+        default: null
+        name: cadid
+        nullable: true
+        type: text
+      - comment: The primary key for the dairyevents table. This is a unique identifier
+          for each event, and is used to link to other tables in the database.
+        default: null
+        name: eventid
+        nullable: true
+        type: uuid
+        x-reference:
+        - ontology: schema.org
+          relation: broadMatch
+          term: schema:identifier
+          url: https://schema.org/identifier
+      - comment: The date that the event occurred. This is typically the date that
+          the event was recorded in the system.
+        default: null
+        name: eventdate
+        nullable: true
+        type: date
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:startDate
+          url: https://schema.org/startDate
+      - comment: The date this entry was created. This field is used for the purposes
+          of tracking changes across the database, and supporting reproducibility
+          of data and data models, by allowing users to "roll back" or search for
+          the impacts of new changes or data additions.
+        default: null
+        name: datecreated
+        nullable: true
+        type: timestamptz
+        x-reference:
+        - ontology: PROV
+          relation: exactMatch
+          term: PROV:generatedAtTime
+          url: http://www.w3.org/ns/prov#generatedAtTime
+        - ontology: schema
+          relation: exactMatch
+          term: schema:dateCreated
+          url: https://schema.org/dateCreated
+      - comment: The date of the most recent record modification. This column does
+          not identify how the record was changed, although this should be a central
+          element of the data model. At present we are implementing the toolset, and
+          providing the opportunity to see that a record was modified, not neccessarily
+          how that record was modified.
+        default: null
+        name: datemodified
+        nullable: true
+        type: timestamptz
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:dateModified
+          url: https://schema.org/dateModified
+      - comment: The internal primary key for the row or item that supercedes this
+          row. This unique identifier must be constrained by a record in this table.
+        default: null
+        name: supercededby
+        nullable: true
+        type: uuid
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:identifier
+          url: https://schema.org/identifier
+      comment: The primary table for storing records about an individual cow's events.
+        We are modeling this table after the [schema:Event](https://schema.org/Event)
+        data model to some degree, for broader compatibility.
+      constraints: []
+      indexes: []
+      name: cowevents
+      schema: dairy
+      type: BASE TABLE
+    - columns:
+      - comment: This is the unique identifier given to the cow by the Canadian Government
+          that conforms to ISO 11784.
+        default: null
+        name: cadid
+        nullable: true
+        type: text
+      - comment: The order of lactation for any individual cow. This is a sequential
+          number that increments with each new lactation.
+        default: null
+        name: lactationnumber
+        nullable: true
+        type: integer
+        x-reference:
+        - ontology: DairyComp
+          relation: exactMatch
+          term: dairycomp:lactations:lact
+      - comment: The date that the cow freshened (gave birth to a calf) and began
+          lactation.
+        default: null
+        name: freshdate
+        nullable: true
+        type: date
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:startDate
+          url: https://schema.org/startDate
+        - ontology: DairyComp
+          relation: exactMatch
+          term: DairyComp:fresh
+      - comment: The date that the cow was successfully bred and conceived a calf.
+          This is typically 9 months before the next freshening date.
+        default: null
+        name: conceptiondate
+        nullable: true
+        type: date
+        x-reference:
+        - ontology: schema
+          term: schema:endDate
+          url: https://schema.org/endDate
+        - ontology: DairyComp
+          relation: exactMatch
+          term: DairyComp:conception
+      - comment: The date that the cow was dried off and stopped lactating. This is
+          typically 60 days before the next freshening date.
+        default: null
+        name: dryoffdate
+        nullable: true
+        type: date
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:endDate
+          url: https://schema.org/endDate
+        - ontology: DairyComp
+          relation: exactMatch
+          term: DairyComp:dry
+      comment: The primary table for storing records about an individual cow's lactation.
+        We are modeling this table after the [schema:MedicalObservationalStudy](https://schema.org/MedicalObservationalStudy)
+        data model to some degree, for broader compatibility.
+      constraints: []
+      indexes: []
+      name: cowlactiations
+      schema: dairy
+      type: BASE TABLE
+    - columns:
       - comment: A unique identifier for a particular milk test event. This identifier
           is generated by the system and is used to uniquely identify each milk test
           record in the database.
@@ -409,10 +565,63 @@ database:
         nullable: true
         type: text
         x-reference:
+        - ontology: DairyComp
+          relation: exactMatch
+          term: DairyComp:event
+          url: https://vas.com/help/en-us/dairycomp/event-definitions
+      - comment: A description of the event. This is a free text field that can be
+          used to provide additional context about the event.
+        default: null
+        name: eventdescription
+        nullable: true
+        type: text
+        x-reference:
         - ontology: schema
           relation: exactMatch
-          term: schema:eventType
-          url: https://schema.org/eventType
+          term: schema:description
+          url: https://schema.org/description
+      - comment: The source of the event type. This is a free text field that can
+          be used to provide additional context about the event.
+        default: null
+        name: source
+        nullable: true
+        type: text
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:source
+          url: https://schema.org/source
+      - comment: The date this entry was created. This field is used for the purposes
+          of tracking changes across the database, and supporting reproducibility
+          of data and data models, by allowing users to "roll back" or search for
+          the impacts of new changes or data additions.
+        default: null
+        name: datecreated
+        nullable: true
+        type: timestamptz
+        x-reference:
+        - ontology: PROV
+          relation: exactMatch
+          term: PROV:generatedAtTime
+          url: http://www.w3.org/ns/prov#generatedAtTime
+        - ontology: schema
+          relation: exactMatch
+          term: schema:dateCreated
+          url: https://schema.org/dateCreated
+      - comment: The date of the most recent record modification. This column does
+          not identify how the record was changed, although this should be a central
+          element of the data model. At present we are implementing the toolset, and
+          providing the opportunity to see that a record was modified, not neccessarily
+          how that record was modified.
+        default: null
+        name: datemodified
+        nullable: true
+        type: timestamptz
+        x-reference:
+        - ontology: schema
+          relation: exactMatch
+          term: schema:dateModified
+          url: https://schema.org/dateModified
       comment: The primary table for storing records about an individual dairy event.
         We are modeling this table after the [schema:Event](https://schema.org/Event)
         data model to some degree, for broader compatibility.

@@ -51,6 +51,52 @@ COMMENT ON COLUMN "dairy"."cattlebreeds"."externalid" IS 'A unique external iden
 
 COMMENT ON COLUMN "dairy"."cattlebreeds"."externaldatabaseid" IS 'A unique internal identifier for an external database reference.';
 
+CREATE TABLE "dairy"."cowevents"(
+	"coweventid" uuid,
+	"cadid" text,
+	"eventid" uuid,
+	"eventdate" date,
+	"datecreated" timestamp with time zone,
+	"datemodified" timestamp with time zone,
+	"supercededby" uuid
+	);
+
+COMMENT ON TABLE "dairy"."cowevents" IS 'The primary table for storing records about an individual cow''s events. We are modeling this table after the [schema:Event](https://schema.org/Event) data model to some degree, for broader compatibility.';
+
+COMMENT ON COLUMN "dairy"."cowevents"."coweventid" IS 'The internal primary key for cow events. This is a unique identifier for each event that occurs for a cow.';
+
+COMMENT ON COLUMN "dairy"."cowevents"."cadid" IS 'This is the unique identifier given to the cow by the Canadian Government that conforms to ISO 11784.';
+
+COMMENT ON COLUMN "dairy"."cowevents"."eventid" IS 'The primary key for the dairyevents table. This is a unique identifier for each event, and is used to link to other tables in the database.';
+
+COMMENT ON COLUMN "dairy"."cowevents"."eventdate" IS 'The date that the event occurred. This is typically the date that the event was recorded in the system.';
+
+COMMENT ON COLUMN "dairy"."cowevents"."datecreated" IS 'The date this entry was created. This field is used for the purposes of tracking changes across the database, and supporting reproducibility of data and data models, by allowing users to "roll back" or search for the impacts of new changes or data additions.';
+
+COMMENT ON COLUMN "dairy"."cowevents"."datemodified" IS 'The date of the most recent record modification. This column does not identify how the record was changed, although this should be a central element of the data model. At present we are implementing the toolset, and providing the opportunity to see that a record was modified, not neccessarily how that record was modified.';
+
+COMMENT ON COLUMN "dairy"."cowevents"."supercededby" IS 'The internal primary key for the row or item that supercedes this row. This unique identifier must be constrained by a record in this table.';
+
+CREATE TABLE "dairy"."cowlactiations"(
+	"cadid" text,
+	"lactationnumber" integer,
+	"freshdate" date,
+	"conceptiondate" date,
+	"dryoffdate" date
+	);
+
+COMMENT ON TABLE "dairy"."cowlactiations" IS 'The primary table for storing records about an individual cow''s lactation. We are modeling this table after the [schema:MedicalObservationalStudy](https://schema.org/MedicalObservationalStudy) data model to some degree, for broader compatibility.';
+
+COMMENT ON COLUMN "dairy"."cowlactiations"."cadid" IS 'This is the unique identifier given to the cow by the Canadian Government that conforms to ISO 11784.';
+
+COMMENT ON COLUMN "dairy"."cowlactiations"."lactationnumber" IS 'The order of lactation for any individual cow. This is a sequential number that increments with each new lactation.';
+
+COMMENT ON COLUMN "dairy"."cowlactiations"."freshdate" IS 'The date that the cow freshened (gave birth to a calf) and began lactation.';
+
+COMMENT ON COLUMN "dairy"."cowlactiations"."conceptiondate" IS 'The date that the cow was successfully bred and conceived a calf. This is typically 9 months before the next freshening date.';
+
+COMMENT ON COLUMN "dairy"."cowlactiations"."dryoffdate" IS 'The date that the cow was dried off and stopped lactating. This is typically 60 days before the next freshening date.';
+
 CREATE TABLE "dairy"."cowmilktests"(
 	"milktestid" uuid,
 	"uniquecowid" uuid,
@@ -129,7 +175,11 @@ COMMENT ON CONSTRAINT "isocadid" ON "dairy"."cows" IS 'The cadid must follow the
 
 CREATE TABLE "dairy"."dairyevents"(
 	"eventid" uuid,
-	"eventtype" text
+	"eventtype" text,
+	"eventdescription" text,
+	"source" text,
+	"datecreated" timestamp with time zone,
+	"datemodified" timestamp with time zone
 	);
 
 COMMENT ON TABLE "dairy"."dairyevents" IS 'The primary table for storing records about an individual dairy event. We are modeling this table after the [schema:Event](https://schema.org/Event) data model to some degree, for broader compatibility.';
@@ -137,6 +187,14 @@ COMMENT ON TABLE "dairy"."dairyevents" IS 'The primary table for storing records
 COMMENT ON COLUMN "dairy"."dairyevents"."eventid" IS 'The primary key for the dairyevents table. This is a unique identifier for each event, and is used to link to other tables in the database.';
 
 COMMENT ON COLUMN "dairy"."dairyevents"."eventtype" IS 'The type of event that occurred. This should be a controlled vocabulary, but we don''t have one yet. At minimum it should include: birth, insemination, dry off, calving, death, treatment, heat and other events that are recorded in dairycomp or dairyplan.';
+
+COMMENT ON COLUMN "dairy"."dairyevents"."eventdescription" IS 'A description of the event. This is a free text field that can be used to provide additional context about the event.';
+
+COMMENT ON COLUMN "dairy"."dairyevents"."source" IS 'The source of the event type. This is a free text field that can be used to provide additional context about the event.';
+
+COMMENT ON COLUMN "dairy"."dairyevents"."datecreated" IS 'The date this entry was created. This field is used for the purposes of tracking changes across the database, and supporting reproducibility of data and data models, by allowing users to "roll back" or search for the impacts of new changes or data additions.';
+
+COMMENT ON COLUMN "dairy"."dairyevents"."datemodified" IS 'The date of the most recent record modification. This column does not identify how the record was changed, although this should be a central element of the data model. At present we are implementing the toolset, and providing the opportunity to see that a record was modified, not neccessarily how that record was modified.';
 
 CREATE TABLE "dairy"."datasetidentifiers"(
 	"datasetid" uuid,

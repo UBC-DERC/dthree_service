@@ -11,6 +11,8 @@ Description:
 
 * [buildings](tables/buildings.md)
 * [cattlebreeds](tables/cattlebreeds.md)
+* [cowevents](tables/cowevents.md)
+* [cowlactiations](tables/cowlactiations.md)
 * [cowmilktests](tables/cowmilktests.md)
 * [cows](tables/cows.md)
 * [dairyevents](tables/dairyevents.md)

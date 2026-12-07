@@ -44,7 +44,7 @@ services:
       retries: 10
       start_period: 10s
     ports:
-      - "5435:5432"
+      - "5436:5432"
   postgrest:
     image: postgrest/postgrest
     ports:

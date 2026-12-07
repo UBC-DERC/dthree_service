@@ -6,7 +6,7 @@ site_description: |
   and using the system to build new databases.
 site_author: Simon Goring
 copyright: '2026'
-site_url: https://ubc-derc.github.io/dthree/
+site_url: https://ubc-derc.github.io/dthree_service
 nav:
   - Introduction: 'index.md'
   - Database Description:

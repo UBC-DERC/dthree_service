@@ -1,5 +1,6 @@
 - name: coweventid
   type: uuid
+  default: uuidv7()
   comment: >-
     The internal primary key for cow events. This is a unique identifier for each event that occurs for a cow.
   x-reference:

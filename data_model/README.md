@@ -23,7 +23,7 @@ Wrote data_model/output.yaml and documentation to docs
 
 If there are errors or warnings the output will show them:
 
-```
+```text
 Reference problems have been found:
   - dairy.cowmilktests constraint 'cow_fk' references (cadid) in 'dairy.cows', which is not its PRIMARY KEY or a UNIQUE constraint
   - dairy.cows constraint 'damidvalid' references (cadid) in 'dairy.cows', which is not its PRIMARY KEY or a UNIQUE constraint

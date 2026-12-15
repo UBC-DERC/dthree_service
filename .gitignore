@@ -230,3 +230,5 @@ data_model/output.yaml
 ddl_builder/output.sql
 
 dthreeloader/written_rows_cow_insert.csv
+dthreeloader/runs/
+dthreeloader/data/

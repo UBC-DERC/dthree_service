@@ -1,5 +1,6 @@
 - name: externaldatabaseid
   type: uuid
+  default: uuidv7()
   comment: A unique internal identifier for an external database reference.
   x-reference:
   - ontology: schema.org

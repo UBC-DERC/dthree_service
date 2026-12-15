@@ -1,5 +1,5 @@
 - name: sireid
   type: uuid
-  default: uuid7()
+  default: uuidv7()
   comment: >-
     An internal unique identifier for a particular sire.

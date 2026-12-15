@@ -28,6 +28,12 @@ constraints:
     type: UNIQUE
     columns:
     - naab
+  - name: naab_name_registration_unique
+    type: UNIQUE NULLS NOT DISTINCT
+    columns:
+    - naab
+    - name
+    - registration
   - name: sire_pk
     comment: The sireid is a generated uuid7 and should be unique for each sire.
     type: PRIMARY KEY

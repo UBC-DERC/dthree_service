@@ -1,5 +1,6 @@
 - name: individualid
   type: uuid
+  default: uuidv7()
   comment: >- 
     An internal and unique identifier for an individual to support identification within the database.
   x-reference:

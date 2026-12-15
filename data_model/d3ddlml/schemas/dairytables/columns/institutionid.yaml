@@ -1,5 +1,6 @@
 - name: institutionid
   type: uuid
+  default: uuidv7()
   comment: The unique internal identifier for the institution.
   x-reference:
   - ontology: schema.org

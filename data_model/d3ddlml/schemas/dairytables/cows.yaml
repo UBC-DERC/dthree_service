@@ -24,7 +24,8 @@
       comment: >-
         Within the UBC dairy the cows are given ear tags with the numbering scheme YNNN
         where Y is the last number of the year (6 for 2026) and NNN is the birth order of
-        the cow in a given year.
+        the cow in a given year. Older cow entries are identified using "PHOTO". For these
+        cows, we use a NULL value.
     - name: sex
       type: char(1)
       comment: >-
@@ -39,6 +40,19 @@
         term: DCPO:Sex
         relation: exactMatch
         url: http://purl.org/aro/dcpo#Sex
+    - name: breed
+      type: text
+      comment: >-
+        The breed of the cow. This should be constrained to a valid breed list, but for now we will leave it
+        as free text.
+      x-reference:
+      - ontology: LBO
+        term: LBO:cattle breed
+        relation: exactMatch
+        url: http://purl.obolibrary.org/obo/LBO_0000001
+    - name: birthdate
+      type: timestamptz
+      comment: The date of birth of the calf.
     - name: birthweight
       type: integer
       comment: >-
@@ -52,10 +66,7 @@
         term: EFO:0004344
         url: http://www.ebi.ac.uk/efo/EFO_0004344
         relation: exactMatch
-    - name: damid
-      type: uuid
-      comment: >-
-        The cadid identifier for the dam. Should generally be constrained to be a valid identifer.
+      x-units: kg
     - $ref: columns/sireid.yaml
     - $ref: columns/datecreated.yaml
     - $ref: columns/datemodified.yaml
@@ -67,29 +78,21 @@
         - uniquecowid
     - name: cowuniqueid
       comment: >-
-        The PRIMARY KEY for this table is the unique set of the Canadian ID and the scheme type. In our case
-        all of the identifiers should have 
-      type: UNIQUE
-      ddl: UNIQUE (cadid, cowschemeid)
+        The true PRIMARY KEY for this table is the unique set of the Canadian ID and the scheme type (which would be CDN). In our case
+        all of the identifiers should have the proper ISO standard, but in looking back at the historical data, there are some that
+        do not follow the standard, likely as a result of data entry errors. Because of this, we have to reach out to the local cow ID as
+        well, to try to capture all elements of the record.
+      type: UNIQUE NULLS NOT DISTINCT
       columns:
       - cadid
       - cowschemeid
+      - localcowid
     - name: isocadid
       comment: >-
         The cadid must follow the ISO 11784 standard, with '124' leading for Canada and the trailing numbers
-        ranging from 000000001 to 299999999.
+        ranging from 000000001 to 299999999. In practice most recent entries at DERC follow this pattern, however, a number
+        of historical entries do not follow the pattern, either excluding the leading 124000, or having no entry.
       type: CHECK
-      ddl: CHECK (cadid ~* '^124000[0-2][0-9]{8}$')
+      ddl: CHECK (cadid ~* '^124000[0-2][0-9]{8}$' OR cadid IS NULL)
       columns:
       - cadid
-    - name: damidvalid
-      comment: A constraint to ensure that the dam ID is a valid ID based on the Canadian government ID scheme.
-      type: FOREIGN KEY
-      columns:
-      - damid
-      references:
-        table: cows
-        columns:
-        - uniquecowid
-        on_update: CASCADE
-        on_delete: CASCADE

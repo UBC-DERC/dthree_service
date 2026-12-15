@@ -1,4 +1,5 @@
 import pathlib
+
 import psycopg as pg
 
 raw = pathlib.Path("~/Documents/DERC-DATA/dairycompdecide/data/output")

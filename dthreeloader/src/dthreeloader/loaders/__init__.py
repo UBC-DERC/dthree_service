@@ -11,10 +11,4 @@ LOADERS is the run order for `dthreeloader run --all`.
 
 from . import load_breeds, load_sires
 
-LOADERS = {
-    m.NAME: m
-    for m in (
-        load_breeds,
-        load_sires,
-    )
-}
+LOADERS = {m.NAME: m for m in (load_breeds,)}

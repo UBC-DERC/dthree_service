@@ -1,0 +1,38 @@
+- name: alternatecowentries
+  type: BASE TABLE
+  schema: dairy
+  comment: >-
+    A secondary table for cow entries. This allows us to submit data for cows whose entries do not conform to the expected
+    patterns. In particular, we can submit cows without proper ISO 11784 numbers, or older ear-tag entries.
+  x-reference:
+  - ontology: DCPO
+    term: dcpo:bovine
+    url: https://agroportal.eu/ontologies/DCPO/Bovine
+    relation: broadMatch
+  columns:
+    - $ref: columns/uniquecowid.yaml
+    - name: alternatecadid
+      type: text
+      comment: >-
+        The alternate government identifier for the cow. This is used for cows that do not have a proper ISO 11784 number, or for older
+        entries that do not conform to the expected pattern.
+    - name: cowschemeid
+      type: text
+      comment: >-
+        We clearly identify the scheme from which the cow ID is coming from. It is implied 
+        that this is the Canadian data scheme, but if this data is used in synthesis work 
+        it is important to identify the source.
+    - name: alternatelocalcowid
+      type: text
+      comment: >-
+        The alternate local cow identifier for the cow. This is used for cows that do not have a proper ear tag number, or for older
+        entries that do not conform to the expected pattern.
+  constraints:
+  - name: alternatecowentries_pk
+    type: PRIMARY KEY
+    comment: The internal PK.
+    columns:
+      - uniquecowid
+      - alternatecadid
+      - alternatelocalcowid
+      - cowschemeid

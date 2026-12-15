@@ -6,6 +6,9 @@
     the [schema:Event](https://schema.org/Event) data model to some degree, for broader compatibility.
   columns:
     - $ref: columns/eventid.yaml
+    - name: eventcode
+      type: integer
+      comment: The internal code used for the event. This may change over time.
     - name: eventtype
       type: text
       comment: >- 
@@ -42,6 +45,9 @@
         term: schema:source
         url: https://schema.org/source
         relation: exactMatch
+    - name: sourcedate
+      type: timestamptz
+      comment: There are cases of duplicate numerical IDs for events. This means that a DairyComp code that was intended to be [34 PERITON] becomes [34 HRDWARE] at some point. By including the date, we try to ensure consistency.
     - $ref: columns/datecreated.yaml
     - $ref: columns/datemodified.yaml
   constraints:

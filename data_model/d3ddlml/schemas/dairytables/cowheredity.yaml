@@ -1,0 +1,11 @@
+- name: cowheredity
+  comment: This table is used to record each cow, its parentage (where available)
+  type: BASE TABLE
+  columns:
+  - $ref: columns/uniquecowid.yaml
+  - name: damid
+    type: text
+    comment: The naming of the dams is sometimes inconsistent, so we're going to use text to capture it for the time being.
+  - name: sire
+    type: text
+    comment: Similar to the dam name, the sire is also sometimes inconsistent.

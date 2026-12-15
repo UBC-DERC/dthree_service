@@ -225,3 +225,6 @@ notes/
 .vscode/
 
 docs/database/*
+data_model/output.yaml
+
+ddl_builder/output.sql

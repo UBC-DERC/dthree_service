@@ -31,3 +31,31 @@
       comment: >-
         A list of synonyms for the cattle breed. This can include alternative names, abbreviations, or other terms used to refer to the breed.
     - $ref: columns/externaldatabaseid.yaml
+  constraints:
+  - name: breedid_pk
+    type: PRIMARY KEY
+    comment: The synthetic primary key for the table.
+    columns:
+    - breedid
+  - name: external_breedid_uk
+    type: UNIQUE
+    comment: Generally we'd hope that it's enough to look for the external ID and database, but we want to capture name conflicts too.
+    columns:
+    - externalid
+    - externaldatabaseid
+  - name: external_breedname_uk
+    type: UNIQUE
+    comment: Generally we'd hope that it's enough to look for the external ID and database, but we want to capture name conflicts too.
+    columns:
+    - breedname
+    - externaldatabaseid
+  - name: externaldbid_fk
+    type: FOREIGN KEY
+    comment: Referencing the externaldatabase key to link the two tables.
+    columns:
+    - externaldatabaseid
+    references:
+      table: externaldatabases
+      columns:
+      - externaldatabaseid
+      on_update: CASCADE

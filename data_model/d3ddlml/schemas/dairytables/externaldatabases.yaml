@@ -39,3 +39,13 @@
     comment: The internal primary key for external database references.
     columns:
     - externaldatabaseid
+  - name: externaldatabase_uk
+    type: UNIQUE
+    comment: A unique constraint for the external database name reference. The name should appear only once.
+    columns:
+    - externaldatabase
+  - name: externaldatabaseurl_uk
+    type: UNIQUE
+    comment: A unique constraint for the external database URL reference. The URL should appear only once.
+    columns:
+    - url

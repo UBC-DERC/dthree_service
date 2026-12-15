@@ -224,4 +224,4 @@ notes/
 
 .vscode/
 
-docs/database/
+docs/database/*

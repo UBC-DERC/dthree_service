@@ -12,25 +12,27 @@ Comments: This seems to run fairly cleanly.
 
 import csv
 import os
+from pathlib import Path
 from urllib.parse import quote
 
 import requests
 from dotenv import load_dotenv
 
-from .db import connect, load_sql
-from .timestamp import timestamp
+from ..db import connect, load_sql
 
-TIMESTAMP = timestamp()
-
-load_dotenv()
-
-API = "https://data.bioontology.org"
-KEY = os.environ["BIOPORTAL_API_KEY"]
-ROOT = "http://purl.obolibrary.org/obo/LBO_0000001"  # cattle breed; LBO_0000000 = all breeds
+NAME = "breeds"
+REQUIRES = ()
 
 
-def load_breeds() -> None:
-    con = connect()
+def load(ctx) -> None:
+
+    load_dotenv()
+
+    API = "https://data.bioontology.org"
+    KEY = ctx.get("api_key")
+    ROOT = "http://purl.obolibrary.org/obo/LBO_0000001"  # cattle breed; LBO_0000000 = all breeds
+
+    con = connect(ctx.get("connection"))
 
     with con.cursor() as cur:
         lbo_present = cur.execute(
@@ -42,17 +44,20 @@ def load_breeds() -> None:
         else:
             INSERT_LBO = load_sql("insert_external_database.sql")
             with con.cursor() as cur:
-                cur.execute(
+                add_lbo = cur.execute(
                     INSERT_LBO,
                     (
                         "LBO",
                         "Livestock Breed Ontology",
                         "https://bioportal.bioontology.org/ontologies/LBO",
-                        "http://purl.obolibrary.org/obo/{}",
+                        "http://purl.obolibrary.org/obo/{identifier}",
                     ),
                 )
-                externaldbid = cur.fetchone()[0]
-                con.commit()
+                if add_lbo:
+                    externaldbid = cur.fetchone()[0]
+                    con.commit()
+                else:
+                    raise ValueError("Failed to insert LBO external database.")
 
     url = f"{API}/ontologies/LBO/classes/{quote(ROOT, safe='')}/descendants"
     params = {
@@ -75,9 +80,8 @@ def load_breeds() -> None:
                 rows.append(
                     (
                         c["@id"].split("/")[-1],
-                        c.get("notation"),
                         c.get("prefLabel"),
-                        "; ".join(c.get("synonym", [])),
+                        c.get("synonym", []),
                         externaldbid,
                     )
                 )
@@ -85,11 +89,11 @@ def load_breeds() -> None:
             break
         params["page"] = data["nextPage"]
 
-    with open(
-        os.environ["OUTPUT"] + "/" + TIMESTAMP + "/cattle_breeds.csv", "w", newline=""
-    ) as f:
+    output_path = Path(ctx.get("output") + "/" + ctx.get("timestamp"))
+    output_path.mkdir(parents=True, exist_ok=True)
+    with open(output_path / "cattle_breeds.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["iri", "lbo_id", "label", "synonyms"])
+        w.writerow(["iri", "label", "synonyms", "externaldatabaseid"])
         w.writerows(sorted(rows, key=lambda r: (r[2] or "").lower()))
 
     # Insert breed names into the database, ignoring duplicates based on the unique cow ID.

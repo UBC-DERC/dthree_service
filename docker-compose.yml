@@ -45,6 +45,22 @@ services:
       start_period: 10s
     ports:
       - "5436:5432"
+  loader:
+    build:
+      context: ./dthreeloader
+    environment:
+      CONNECT: postgresql://${POSTGRES_USER:-appuser}:${POSTGRES_PASSWORD:-apppassword}@postgres:5432/${POSTGRES_DB:-appdb}
+      BIOPORTAL_API_KEY: ${BIOPORTAL_API_KEY:-}
+      OUTPUT_PATH: /runs
+      SOURCE_PATH: /source
+    volumes:
+      - ./dthreeloader/runs:/runs
+      - ${DTHREE_SOURCE_DIR:-./dthreeloader/data}:/source:ro
+    user: "${LOADER_UID:-1000}:${LOADER_GID:-1000}"
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
   postgrest:
     image: postgrest/postgrest
     ports:
@@ -70,6 +86,5 @@ services:
       API_URL: http://localhost:3000/
     depends_on:
       - postgrest
-
 volumes:
   postgres_data:

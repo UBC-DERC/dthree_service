@@ -41,33 +41,17 @@
         relation: exactMatch
         url: http://purl.org/aro/dcpo#Sex
     - name: breed
-      type: text
-      comment: >-
-        The breed of the cow. This should be constrained to a valid breed list, but for now we will leave it
-        as free text.
-      x-reference:
-      - ontology: LBO
-        term: LBO:cattle breed
-        relation: exactMatch
-        url: http://purl.obolibrary.org/obo/LBO_0000001
-    - name: birthdate
       type: timestamptz
       comment: The date of birth of the calf.
     - name: birthweight
-      type: integer
-      comment: >-
-        The weight of the cow at birth in kg. This should likely be moved to its own `weights` table, where the
-        weight at birth is the weight that is closest to a cow's birth weight.
-      x-references:
-      - ontology: ATOL
-        term: ATOL:0000351
-        relation: closeMatch
-      - ontology: EFO
-        term: EFO:0004344
-        url: http://www.ebi.ac.uk/efo/EFO_0004344
-        relation: exactMatch
-      x-units: kg
-    - $ref: columns/sireid.yaml
+      type: real
+      comment: Weight of the cow at birth.
+    - name: birthdate
+      type: date
+      comment: Recorded birthdate for the cow.
+    - name: validreference
+      type: uuid
+      comment: Sometimes we get incorrect duplicate entries for individual cows. In this way we can update to locate the correct cow.
     - $ref: columns/datecreated.yaml
     - $ref: columns/datemodified.yaml
   constraints:
@@ -96,3 +80,11 @@
       ddl: CHECK (cadid ~* '^124000[0-2][0-9]{8}$' OR cadid IS NULL)
       columns:
       - cadid
+    - name: cow_validreference_ifk
+      type: FOREIGN KEY
+      columns:
+      - validreference
+      references:
+        table: cows
+        columns:
+        - uniquecowid

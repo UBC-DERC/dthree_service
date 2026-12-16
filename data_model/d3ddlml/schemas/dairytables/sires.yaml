@@ -22,6 +22,11 @@ columns:
   - name: registration
     type: text
     comment: The registration number of the sire.
+  - name: validreference
+    type: uuid
+    comment: To preserve the data as entered, we allow all entries, but point to the authority where multiple versions exist.
+  - $ref: columns/datecreated.yaml
+  - $ref: columns/datemodified.yaml
 constraints:
   - name: naab_pk
     comment: The naab should be unique for each sire, but we do have NULL naab values.
@@ -39,3 +44,14 @@ constraints:
     type: PRIMARY KEY
     columns:
     - sireid
+  - name: sire_authority_ifk
+    comment: The proper sire name should be within the set of entered sires.
+    type: FOREIGN KEY
+    columns:
+    - validreference
+    references:
+      table: sires
+      columns:
+      - sireid
+      on_update: CASCADE
+      on_delete: RESTRICT

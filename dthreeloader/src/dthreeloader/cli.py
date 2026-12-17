@@ -22,13 +22,10 @@ def build_ctx() -> dict:
     BIOPORTAL_API_KEY: str = read_keys("BIOPORTAL_API_KEY")
     SOURCE_PATH: Path = Path(read_keys("SOURCE_PATH"))
     TIMESTAMP: str = timestamp()
-
     output_path: Path = OUTPUT_PATH / TIMESTAMP
     output_path.mkdir(parents=True, exist_ok=True)
-
     if not SOURCE_PATH.is_dir():
         raise FileNotFoundError(SOURCE_PATH)
-
     ctx = {
         "connection": CONNECTION,
         "output": output_path,

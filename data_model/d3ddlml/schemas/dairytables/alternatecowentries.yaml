@@ -28,8 +28,8 @@
         The alternate local cow identifier for the cow. This is used for cows that do not have a proper ear tag number, or for older
         entries that do not conform to the expected pattern.
   constraints:
-  - name: alternatecowentries_pk
-    type: PRIMARY KEY
+  - name: alternatecowentries_unique
+    type: UNIQUE NULLS NOT DISTINCT
     comment: The internal PK.
     columns:
       - uniquecowid
